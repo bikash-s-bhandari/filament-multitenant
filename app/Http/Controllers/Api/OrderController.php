@@ -16,10 +16,12 @@ class OrderController extends Controller
 {
     public function store(Request $request, string $storeSlug): JsonResponse
     {
+
         // Store find garnu
         $store = Store::where('slug', $storeSlug)
             ->where('is_active', true)
             ->firstOrFail();
+            
 
         // Validate
         $validated = $request->validate([
@@ -30,6 +32,8 @@ class OrderController extends Controller
             'items.*.product_id'    => 'required|integer|exists:products,id',
             'items.*.quantity'      => 'required|integer|min:1',
         ]);
+
+
 
         DB::beginTransaction();
 

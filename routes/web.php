@@ -7,7 +7,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::post('/orders/{store}', [OrderController::class, 'store']);
+
 
 // {
 //     "customer_name": "Hari Bahadur",
